@@ -1,0 +1,206 @@
+🔁 End-to-End Steps: Push Code from Ubuntu → GitHub
+
+> **Local code → Git → GitHub (remote)**
+
+The flow is always:
+
+```
+Edit code → git add → git commit → git push
+```
+
+## 🔹 STEP 0: One-Time Setup (Do this only once)
+
+### 1️⃣ Check Git is installed
+
+```bash
+git --version
+```
+
+If not installed:
+
+```bash
+sudo apt update
+sudo apt install git
+```
+
+---
+
+### 2️⃣ Set your identity (you already saw this)
+
+```bash
+git config --global user.name "Shivam Soni"
+git config --global user.email "your_email@example.com"
+```
+
+Verify:
+
+```bash
+git config --global --list
+```
+
+---
+
+## 🔹 STEP 1: Create a Repository on GitHub
+
+1. Go to **github.com**
+2. Click **+ → New repository**
+3. Enter:
+
+   * Repository name (e.g. `my-first-project`)
+   * Keep it **Public or Private**
+4. ❌ Do NOT initialize with README (for first time)
+5. Click **Create repository**
+
+👉 You’ll see a URL like:
+
+```
+https://github.com/your-username/my-first-project.git
+```
+
+---
+
+## 🔹 STEP 2: Go to Your Project Folder (Ubuntu)
+
+```bash
+cd /path/to/your/project
+```
+
+Example:
+
+```bash
+cd ~/Desktop/my_project
+```
+
+Check files:
+
+```bash
+ls
+```
+
+---
+
+## 🔹 STEP 3: Initialize Git in Your Folder
+
+```bash
+git init
+```
+
+✔ This creates a hidden `.git` folder
+✔ Your project is now a **Git repository**
+
+---
+
+## 🔹 STEP 4: Add Files to Git (Staging)
+
+### Add all files
+
+```bash
+git add .
+```
+
+OR add specific file:
+
+```bash
+git add app.py
+```
+
+Check status:
+
+```bash
+git status
+```
+
+---
+
+## 🔹 STEP 5: Commit the Code (Save Snapshot)
+
+```bash
+git commit -m "Initial commit"
+```
+
+💡 Think of commit as:
+
+> “I am saving this version of my code”
+
+---
+
+## 🔹 STEP 6: Connect Local Repo to GitHub (Remote)
+
+```bash
+git remote add origin https://github.com/your-username/my-first-project.git
+```
+
+Verify:
+
+```bash
+git remote -v
+```
+
+---
+
+## 🔹 STEP 7: Push Code to GitHub 🚀
+
+```bash
+git branch -M main
+git push -u origin main
+```
+
+You may be asked:
+
+* GitHub username
+* Password → ❌ **Use GitHub Token**, not your password
+
+---
+
+## 🔐 IMPORTANT: GitHub Password is NOT Used Anymore
+
+### You must use a **Personal Access Token (PAT)**
+
+#### Create token:
+
+1. GitHub → Settings
+2. Developer settings → Personal access tokens
+3. Generate new token (classic)
+4. Select:
+
+   * ✔ repo
+5. Copy token (save it!)
+
+When pushing:
+
+* **Username** → GitHub username
+* **Password** → paste token
+git remote set-url origin https://<token>@github.com/<username>/<repo>
+
+---
+
+## 🔹 STEP 8: Verify on GitHub
+
+Refresh your GitHub repo page
+🎉 Your files should be visible
+
+---
+
+# 🧠 ONE-PAGE MEMORY MAP (Very Important)
+
+```
+git init                → start git
+git add .               → select files
+git commit -m "msg"     → save version
+git remote add origin   → link GitHub
+git push                → upload
+```
+
+---
+
+
+## 🧑‍💻 Professional Tip (Since you work in AI/Tech)
+
+Later you’ll also use:
+
+* `git clone` (download code)
+* `git pull` (update code)
+* `git checkout -b feature-branch`
+* `.gitignore` (ignore datasets, models)
+
+
